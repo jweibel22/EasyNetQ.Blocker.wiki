@@ -54,7 +54,11 @@ A simple first test could look like this:
         public void Test1()
         {
             executor
-                .Do(() => messagePublisher.Publish(new PurchaseProduct { ProductId = productId, CustomerId = customerId }))
+                .Do(() => messagePublisher.Publish( new PurchaseProduct
+                {
+                    ProductId = productId,
+                    CustomerId = customerId
+                }))
                 .Return()
                 .When(MessageMatcher<CustomerBilled>.Any(),
                       MessageMatcher<ReceiptWasSent>.Any().WaitFor(TimeSpan.FromSeconds(5)));
