@@ -47,3 +47,16 @@ The specification of the messages are as follows:
 
         public int CustomerId { get; set; }
     }
+
+A simple first test could look like this:
+
+        [Test(Description = "Check that customer gets billed when a product is purchased")]
+        public void Test1()
+        {
+            executor
+                .Do(() => messagePublisher.Publish(new PurchaseProduct { ProductId = productId, CustomerId = customerId }))
+                .Return()
+                .When(MessageMatcher<CustomerBilled>.Any(),
+                      MessageMatcher<ReceiptWasSent>.Any().WaitFor(TimeSpan.FromSeconds(5)));
+
+        }
