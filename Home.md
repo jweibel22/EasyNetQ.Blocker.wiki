@@ -21,7 +21,7 @@ The unit and integration tests that are run during the build pipeline will thus 
 
 2. In this step the service is deployed to a test environment. When the service is started up various sanity checks might be performed (e.g. I call the Automapper method Assert.IsConfigurationValid() at this point) and a smoke test might be run to ensure that all endpoints are up and running.
 
-3. After deployment an automated system wide test is performed. This is a hollistic test that takes the whole distributed system into consideration (and not just the service that was deployed), checks that all bits and pieces can communicate and that the basic workflows of the system are working. The practice of creating and maintaining these tests is the main topic of this post.
+3. After deployment an automated system wide test is performed. This is a hollistic test that takes the whole distributed system into consideration (and not just the service that was deployed), checks that all bits and pieces can communicate and that the basic workflows of the system are working. **The practice of creating and maintaining these tests is the main topic of this post.**
 
 4. A system that passes the automated system tests might be deployed to some UAT environment where it will go through various manual tests. Catching errors in this environment is naturally more expensive than in the test environment because manual testing is involved. Generally we want to catch problems related to the user interaction with the system at this point and not technical errors, these should be eliminated in the previous steps.
 
