@@ -8,3 +8,12 @@ It consists of 3 services:
 ![Figure 1. Diagram of the example system](https://github.com/jweibel22/EasyNetQ.Blocker/blob/master/Resources/EasyNetQTests.PNG)
 
 Figure 1. Diagram of the example system
+
+The specification of the messages are as follows:
+
+    public class ProductReceivedFromSupplier
+    {
+        public int ProductId { get; set; }
+
+        public int NumberOfItems { get; set; }
+    }
