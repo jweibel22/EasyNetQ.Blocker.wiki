@@ -64,3 +64,11 @@ A simple first test could look like this:
                       MessageMatcher<ReceiptWasSent>.Any().WaitFor(TimeSpan.FromSeconds(5)));
 
         }
+
+The test publishes a PurchaseProduct command and waits for the occurence of a CustomerBilled and a ReceiptWasSent message. If the messages don't show up within 5 seconds the test will fail.
+
+Be aware of when you're doing black box and when you're doing white box testing.
+The "object under test" when writing a system test is the system itself, thus all assertions made on data or messages that is not observable from outside of the system is white box testing. E.g. data that is sent to a customer via an FTP folder is observable (because the customer is external to the system) but an internal message passed between two services of the system is not observable. There is nothing wrong with doing white box testing if it is done for the right reason, but it couples the test more tightly to the system and will thus make the test more brittle. On the other hand, white box testing e.g. asserting on the occurence and perhaps also the contents of an internal message will make the test more transparent.
+Never assert on data or behaviour that is internal to a service (e.g. asserting that data has been written to a database used by one of the services). This will break the encapsulation of the service and is a complete no-go!
+
+Take note that the first test is essentially a black box test. It sends input into the system and asserts on the output coming from the system.
