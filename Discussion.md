@@ -39,9 +39,10 @@ One of the main benefits of building a distributed system the microservices way,
 
 #What's the problem?
 A test usually consists of (at least) these steps
-1 Setting up the prerequisities of the test
-1 Executing some action
-1 Asserting on the outcome or side effects
+
+1. Setting up the prerequisities of the test
+2. Executing some action
+3. Asserting on the outcome or side effects
 
 We need these steps to be executed one after the other. If they run in the wrong order or a step starts executing before the previous step has completed, the result of the test is not well defined. Furthermore, when writing system tests, because of the business workflow nature of the object under test or simply to reduce the execution time, one test often consists of many steps, each step testing one step in the business process. We thus need the system test to be executed as sequence of discrete steps, otherwise the test will not be deterministic and errors reported by an execution of the test might not be reproducible.
 
