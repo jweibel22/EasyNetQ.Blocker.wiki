@@ -166,6 +166,7 @@ Let's say that we wanted to make sure that the production plan sent was not zero
                 .When(ConfirmationMatcher<Prices>.Any("Optimizer" , "New prices processed"),
                       MessageMatcher<Optimization>.Any(msg => msg.PlantId == Constants.PlantId),                   
                       MessageMatcher<ProductionPlan>.Any(msg => msg.PlantId == Constants.PlantId).WaitFor(TimeSpan .FromSeconds(5)));
+
                Assert.That(plan.Match.Value, Is.Not.EqualTo(0));
         }
 Simply return the matched production plan using the Return() method and assert on the contents.
