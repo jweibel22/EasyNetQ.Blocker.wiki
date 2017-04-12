@@ -1,3 +1,5 @@
+WORK IN PROGRESS
+
 Consider the example system given in figure 1.
 The system models a retailer that sells products to customers via a website.
 It consists of 3 services:
