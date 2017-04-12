@@ -76,13 +76,13 @@ Never assert on data or behaviour that is internal to a service (e.g. asserting 
 Take note that the first test is essentially a black box test. It sends input into the system and asserts on the output coming from the system.
 
 Based on the considerations from the previous sections the test framework was designed in such a way that the following basic qualities of a test is facilitated
-1. Simplicity (expressive)
+1. Simplicity (expressive)  
    As mentioned earlier maintainability is one the primary concerns when writing these system tests. For this reason it is 
    imperative that the framework facilitates the writing of simple  tests that are easy to read and understand. They must 
    be both very expressive and very short.
-2. Transparency
+2. Transparency  
    When tests fail it must be relatively easy to find the cause of the error.
-3. Flexibility
+3. Flexibility  
    Some workflows and systems require very detailed checks and assertions while others do not.
 
 
