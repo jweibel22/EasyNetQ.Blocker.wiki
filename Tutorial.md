@@ -148,12 +148,9 @@ Okay, so the optimizer is failing, but why? The obvious next step would be to lo
             executor
                 .Do(() => bus.Publish(new Prices()))
                 .Return()
-                .When( new IMessageMatcher[]
-                {
-                    ConfirmationMatcher<Prices>.Any("Optimizer" , "New prices processed"),
-                    MessageMatcher<Optimization>.Any(msg => msg.PlantId == Constants.PlantId),                   
-                    MessageMatcher<ProductionPlan>.Any(msg => msg.PlantId == Constants.PlantId).WaitFor(TimeSpan .FromSeconds(5)),                   
-                });
+                .When(ConfirmationMatcher<Prices>.Any("Optimizer" , "New prices processed"),
+                      MessageMatcher<Optimization>.Any(msg => msg.PlantId == Constants.PlantId),                   
+                      MessageMatcher<ProductionPlan>.Any(msg => msg.PlantId == Constants.PlantId).WaitFor(TimeSpan.FromSeconds(5)));
         }
 and look in the console
 [insert console output here]
@@ -166,12 +163,9 @@ Let's say that we wanted to make sure that the production plan sent was not zero
             var plan = executor
                 .Do(() => bus.Publish(new Prices()))
                 .Return(MessageMatcher<ProductionPlan>.Any(msg => msg.PlantId == Constants.PlantId))
-                .When( new IMessageMatcher[]
-                {
-                    ConfirmationMatcher<Prices>.Any("Optimizer" , "New prices processed"),
-                    MessageMatcher<Optimization>.Any(msg => msg.PlantId == Constants.PlantId),                   
-                    MessageMatcher<ProductionPlan>.Any(msg => msg.PlantId == Constants.PlantId).WaitFor(TimeSpan .FromSeconds(5)),                   
-                });
+                .When(ConfirmationMatcher<Prices>.Any("Optimizer" , "New prices processed"),
+                      MessageMatcher<Optimization>.Any(msg => msg.PlantId == Constants.PlantId),                   
+                      MessageMatcher<ProductionPlan>.Any(msg => msg.PlantId == Constants.PlantId).WaitFor(TimeSpan .FromSeconds(5)));
                Assert.That(plan.Match.Value, Is.Not.EqualTo(0));
         }
 Simply return the matched production plan using the Return() method and assert on the contents.
@@ -185,12 +179,10 @@ But hey, I also want to make sure that the optimization is not zero.
             executor
                 .Do(() => bus.Publish( new Prices()))
                 .Return()
-                .When(new IMessageMatcher[]
-                {
-                    ConfirmationMatcher<Prices>.Any("Optimizer" , "New prices processed"),
+                .When(ConfirmationMatcher<Prices>.Any("Optimizer" , "New prices processed"),
                     opt,
-                    plan.WaitFor(TimeSpan.FromSeconds(5)),                   
-                });
+                    plan.WaitFor(TimeSpan.FromSeconds(5)));
+
             Assert.That(plan.Match.Value, Is.Not.EqualTo(0));
             Assert.That(opt.Match.Value, Is.Not.EqualTo(0));           
         }
